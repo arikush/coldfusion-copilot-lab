@@ -1,12 +1,8 @@
 {
   "name": "cfml-copilot-lab",
-  "web": {
-    "host": "0.0.0.0",
-    "http": {
-      "port": 8080
-    },
-    "webroot": "app"
-  },
+  "host": "0.0.0.0",
+  "port": 8080,
+  "webroot": "app",
   "app": {
     "cfengine": "lucee@5"
   },
