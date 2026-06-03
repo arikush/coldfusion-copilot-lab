@@ -1,5 +1,7 @@
 component output="false" {
 
+  // Static in-memory list of sample users used by this service.
+  // This component does not connect to a database or external service.
   variables.sampleUsers = [
     {
       "id": 1,
@@ -21,6 +23,13 @@ component output="false" {
     }
   ];
 
+  /**
+   * Find users whose name, role, or team matches the search text.
+   * If the search text is empty, return all sample users.
+   *
+   * @param searchText required string
+   * @return array
+   */
   public array function findUsers(required string searchText) {
     var normalizedSearch = trim(arguments.searchText);
 
@@ -33,6 +42,13 @@ component output="false" {
     });
   }
 
+  /**
+   * Create a simple summary structure for a single user.
+   * The summary includes a display name and team.
+   *
+   * @param user required struct
+   * @return struct
+   */
   public struct function getUserSummary(required struct user) {
     return {
       "displayName": arguments.user.name & " - " & arguments.user.role,

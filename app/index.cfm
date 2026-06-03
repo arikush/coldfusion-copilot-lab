@@ -1,5 +1,5 @@
 <cfscript>
-param name="url.search" default="";
+param name="url.search" default="" type="string";
 
 userService = new components.UserService();
 searchText = trim(url.search);
